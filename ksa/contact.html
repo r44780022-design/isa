@@ -170,7 +170,9 @@
           </div>
         </div>
 
-        <form class="form-card contact-form-elevated" id="quoteForm" novalidate>
+        <form class="form-card contact-form-elevated" id="quoteForm" name="quote" method="POST" data-netlify="true" netlify-honeypot="website" novalidate>
+          <input type="hidden" name="form-name" value="quote" />
+          <input type="hidden" name="reference" id="qReference" />
           <div class="contact-form-head">
             <span class="eyebrow">Quotation &amp; Survey Request</span>
             <h2>Send Your Project Requirements</h2>
@@ -183,20 +185,20 @@
             <button type="button" class="topic-chip" data-service="Electrical Systems">Electrical &amp; Controls</button>
             <button type="button" class="topic-chip" data-service="Technical Diagnostics & Inspection">Inspection</button>
           </div>
-          <div class="hp-field" aria-hidden="true"><label for="qWebsite">Leave blank</label><input type="text" id="qWebsite" tabindex="-1" autocomplete="off" /></div>
+          <div class="hp-field" aria-hidden="true"><label for="qWebsite">Leave blank</label><input type="text" id="qWebsite" name="website" tabindex="-1" autocomplete="off" /></div>
           <div class="form-row">
-            <div class="field"><label for="qName">Full name *</label><input type="text" id="qName" autocomplete="name" required aria-describedby="errName" /><span class="field-error" id="errName" role="alert"></span></div>
-            <div class="field"><label for="qCompany">Company name *</label><input type="text" id="qCompany" autocomplete="organization" required aria-describedby="errCompany" /><span class="field-error" id="errCompany" role="alert"></span></div>
+            <div class="field"><label for="qName">Full name *</label><input type="text" id="qName" name="name" autocomplete="name" required aria-describedby="errName" /><span class="field-error" id="errName" role="alert"></span></div>
+            <div class="field"><label for="qCompany">Company name *</label><input type="text" id="qCompany" name="company" autocomplete="organization" required aria-describedby="errCompany" /><span class="field-error" id="errCompany" role="alert"></span></div>
           </div>
           <div class="form-row">
-            <div class="field"><label for="qEmail">Business email *</label><input type="email" id="qEmail" autocomplete="email" inputmode="email" required aria-describedby="errEmail" /><span class="field-error" id="errEmail" role="alert"></span></div>
-            <div class="field"><label for="qPhone">Contact number</label><input type="tel" id="qPhone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+966 5X XXX XXXX" aria-describedby="errPhone" /><span class="field-error" id="errPhone" role="alert"></span></div>
+            <div class="field"><label for="qEmail">Business email *</label><input type="email" id="qEmail" name="email" autocomplete="email" inputmode="email" required aria-describedby="errEmail" /><span class="field-error" id="errEmail" role="alert"></span></div>
+            <div class="field"><label for="qPhone">Contact number</label><input type="tel" id="qPhone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+966 5X XXX XXXX" aria-describedby="errPhone" /><span class="field-error" id="errPhone" role="alert"></span></div>
           </div>
           <div class="form-row">
-            <div class="field"><label for="qCity">City *</label><input type="text" id="qCity" autocomplete="address-level2" placeholder="Riyadh, Jeddah, Dammam" required aria-describedby="errCity" /><span class="field-error" id="errCity" role="alert"></span></div>
+            <div class="field"><label for="qCity">City *</label><input type="text" id="qCity" name="city" autocomplete="address-level2" placeholder="Riyadh, Jeddah, Dammam" required aria-describedby="errCity" /><span class="field-error" id="errCity" role="alert"></span></div>
             <div class="field">
               <label for="qService">Service category</label>
-              <select id="qService">
+              <select id="qService" name="service">
                 <option value="HVACR Maintenance">HVACR Maintenance</option>
                 <option value="Installation, Replacement and Rectification">Installation, Replacement &amp; Rectification</option>
                 <option value="Chiller Maintenance">Chiller Maintenance</option>
@@ -212,7 +214,7 @@
               </select>
             </div>
           </div>
-          <div class="field"><label for="qMessage">Project description *</label><textarea id="qMessage" rows="5" placeholder="Describe site type, equipment, city/branch count and required scope." required aria-describedby="errMessage"></textarea><span class="field-error" id="errMessage" role="alert"></span></div>
+          <div class="field"><label for="qMessage">Project description *</label><textarea id="qMessage" name="message" rows="5" placeholder="Describe site type, equipment, city/branch count and required scope." required aria-describedby="errMessage"></textarea><span class="field-error" id="errMessage" role="alert"></span></div>
           <div class="contact-form-foot">
             <button type="submit" class="btn btn-primary contact-submit-btn" id="quoteSubmitBtn">
               <span>Send Message</span>

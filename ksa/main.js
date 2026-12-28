@@ -534,7 +534,7 @@
     applyFilter(false);
   }
 
-  // Validated Quotation Form (Connected to SQLite + JSONL Backend /api/quote)
+  // Validated Quotation Form (submitted to Netlify Forms)
   const quoteForm = document.getElementById("quoteForm");
   if (quoteForm) {
     const params = new URLSearchParams(window.location.search);
@@ -631,49 +631,28 @@
         submitBtn.textContent = isArForm ? "جاري الإرسال..." : "Submitting securely...";
       }
 
-      const payload = {
-        name,
-        company,
-        email,
-        phone,
-        city,
-        service,
-        message: desc,
-        website: hp ? hp.value.trim() : ""
-      };
+      const reference = `KAH-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${Array.from(crypto.getRandomValues(new Uint8Array(3)), (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
+      document.getElementById("qReference").value = reference;
 
-      fetch("/api/quote", {
+      fetch("/", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(quoteForm)).toString()
       })
-        .then(async (res) => {
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok || !data.ok) {
-            if (data.fields && typeof data.fields === "object") {
-              const map = { name: "errName", company: "errCompany", email: "errEmail", phone: "errPhone", city: "errCity", message: "errMessage" };
-              Object.entries(data.fields).forEach(([k, msg]) => {
-                const errEl = document.getElementById(map[k]);
-                if (errEl) {
-                  errEl.textContent = msg;
-                  errEl.classList.add("is-visible");
-                }
-              });
-            }
-            throw new Error(data.error || (isArForm ? "تعذر إرسال الطلب. يرجى المحاولة مرة أخرى." : "Unable to submit enquiry. Please try again."));
-          }
+        .then((res) => {
+          if (!res.ok) throw new Error(`Form submission failed (${res.status})`);
           feedback.className = "form-feedback is-visible is-success";
           feedback.textContent = isArForm
-            ? `شكراً لك. تم استلام طلبك بنجاح (رقم المرجع: ${data.id}).`
-            : (data.message || `Enquiry ${data.id} received by the server.`);
+            ? `شكراً لك. تم استلام طلبك بنجاح (رقم المرجع: ${reference}).`
+            : `Thank you. Your enquiry has been received (Reference ID: ${reference}).`;
           quoteForm.reset();
-          showToast(isArForm ? `تم الإرسال · ${data.id}` : `Submitted · Ref ${data.id}`);
+          showToast(isArForm ? `تم الإرسال · ${reference}` : `Submitted · Ref ${reference}`);
         })
-        .catch((err) => {
+        .catch(() => {
           feedback.className = "form-feedback is-visible";
-          feedback.textContent = err.message || (isArForm
-            ? "تعذر الاتصال بالخادم. يرجى الاتصال على +966 56 316 7899."
-            : "Server unreachable. Please call +966 56 316 7899 or email info@airmasters4hvac.com.");
+          feedback.textContent = (isArForm
+            ? "تعذر إرسال الطلب. يرجى الاتصال على +966 56 316 7899."
+            : "Unable to submit your enquiry. Please call +966 56 316 7899 or email info@airmasters4hvac.com.");
         })
         .finally(() => {
           if (submitBtn) {

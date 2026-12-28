@@ -1,0 +1,11 @@
+# The website lives in ksa/. Only public files are copied to dist/, so the
+# local Python server and the enquiry records in ksa/data are never published.
+[build]
+  command = "rm -rf dist && mkdir dist && cp -R ksa/*.html ksa/styles.css ksa/main.js ksa/robots.txt ksa/sitemap.xml ksa/assets dist/"
+  publish = "dist"
+
+# Keep links to the old /ksa/... addresses working.
+[[redirects]]
+  from = "/ksa/*"
+  to = "/:splat"
+  status = 301
